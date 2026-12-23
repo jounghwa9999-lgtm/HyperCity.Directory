@@ -1,0 +1,258 @@
+l>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HYPER CITY // WORLD & CHARACTER ARCHIVE</title>
+  <style>
+    :root {
+      --bg: #07090f;
+      --bg-panel: #0d121d;
+      --bg-card: #111827;
+      --line: rgba(56, 189, 248, 0.22);
+      --line-strong: rgba(56, 189, 248, 0.55);
+      --text: #e6f1ff;
+      --muted: #8b9bb4;
+      --cyan: #38bdf8;
+      --magenta: #f43f5e;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(244, 63, 94, 0.10), transparent 40%),
+        linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+        var(--bg);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px, auto;
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.06em; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px 96px; }
+
+    /* Top Nav */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(7, 9, 15, 0.82);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      max-width: 1120px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { font-weight: 800; color: var(--cyan); text-decoration: none; font-size: 15px; }
+    .nav-links { display: flex; gap: 18px; font-size: 13px; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--cyan); }
+
+    /* Hero */
+    .hero {
+      margin-top: 36px;
+      padding: 36px;
+      border: 1px solid var(--line-strong);
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(13, 18, 29, 0.95), rgba(17, 24, 39, 0.82));
+      box-shadow: 0 0 40px rgba(56, 189, 248, 0.08);
+      display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 28px; align-items: center;
+    }
+    .sys-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; color: var(--cyan);
+      padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: rgba(56, 189, 248, 0.08);
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+    h1 {
+      margin: 14px 0 10px;
+      font-size: clamp(30px, 4.5vw, 48px);
+      line-height: 1.15;
+      text-shadow: 0 0 22px rgba(56, 189, 248, 0.25);
+    }
+    .lead { color: var(--muted); margin: 0 0 22px; font-size: 15px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      padding: 11px 18px; border-radius: 10px; font-size: 14px; font-weight: 700;
+      text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: 0.18s;
+    }
+    .btn-primary { background: var(--cyan); color: #041019; box-shadow: 0 0 18px rgba(56, 189, 248, 0.35); }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-ghost { background: transparent; color: var(--text); border-color: var(--line-strong); }
+    .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    .status-box {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      background: rgba(7, 9, 15, 0.65);
+      font-size: 13px;
+    }
+    .status-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed rgba(139, 155, 180, 0.18); }
+    .status-row:last-child { border-bottom: none; }
+    .status-val { color: var(--cyan); font-weight: 600; }
+
+    /* Section Title */
+    .sec-head { margin: 56px 0 20px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .sec-kicker { color: var(--magenta); font-size: 12px; display: block; margin-bottom: 4px; }
+    h2 { margin: 0; font-size: 24px; }
+
+    /* World Grid */
+    .lore-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .panel h3 { margin: 0 0 8px; font-size: 16px; color: var(--cyan); }
+    .panel p { margin: 0; font-size: 14px; color: var(--muted); }
+
+    /* Filter Tabs */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .tab {
+      background: var(--bg-panel); color: var(--muted);
+      border: 1px solid var(--line); border-radius: 999px;
+      padding: 7px 14px; font-size: 13px; cursor: pointer;
+    }
+    .tab.active {
+      color: #041019; background: var(--cyan); border-color: var(--cyan); font-weight: 700;
+    }
+
+    /* Character Grid */
+    .char-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+    .char-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: transform 0.18s, border-color 0.18s;
+      cursor: pointer;
+    }
+    .char-card:hover { transform: translateY(-4px); border-color: var(--cyan); }
+    .char-thumb {
+      width: 100%; aspect-ratio: 4/5; object-fit: cover;
+      background: linear-gradient(160deg, #162033, #090d16);
+      display: block;
+    }
+    .char-body { padding: 18px; flex: 1; display: flex; flex-direction: column; }
+    .faction { font-size: 11px; color: var(--magenta); margin-bottom: 4px; }
+    .char-name { font-size: 19px; font-weight: 800; margin: 0 0 4px; }
+    .char-role { font-size: 13px; color: var(--cyan); margin: 0 0 10px; }
+    .char-desc { font-size: 13.5px; color: var(--muted); margin: 0 0 14px; flex: 1; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: 11px; padding: 3px 8px; border-radius: 6px; background: rgba(56, 189, 248, 0.1); color: #bae6fd; }
+
+    /* Modal */
+    dialog {
+      width: min(680px, 92vw);
+      border: 1px solid var(--line-strong);
+      border-radius: 18px;
+      background: #0b101b;
+      color: var(--text);
+      padding: 0;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.8);
+    }
+    dialog::backdrop { background: rgba(2, 4, 9, 0.78); backdrop-filter: blur(4px); }
+    .modal-head {
+      padding: 18px 22px; border-bottom: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .modal-body { padding: 22px; }
+    .quote-box {
+      margin: 14px 0; padding: 14px 16px;
+      border-left: 3px solid var(--cyan);
+      background: rgba(56, 189, 248, 0.06);
+      border-radius: 0 10px 10px 0;
+      font-size: 14px; white-space: pre-line;
+    }
+    details.spoiler {
+      margin-top: 14px; padding: 12px 14px;
+      border: 1px dashed rgba(245, 158, 11, 0.45);
+      border-radius: 10px; background: rgba(245, 158, 11, 0.05);
+      font-size: 13.5px;
+    }
+    details.spoiler summary { cursor: pointer; color: var(--amber); font-weight: 700; }
+
+    footer {
+      margin-top: 72px; padding-top: 24px;
+      border-top: 1px solid var(--line);
+      color: var(--muted); font-size: 13px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    @media (max-width: 780px) {
+      .hero { grid-template-columns: 1fr; padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a class="brand mono" href="#">// WORLD_ARCHIVE :: VER 1.0</a>
+      <div class="nav-links">
+        <a href="#world">세계관</a>
+        <a href="#characters">캐릭터</a>
+        <a href="#guide">플레이 가이드</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <span class="sys-tag mono"><span class="dot"></span> CONNECTION ESTABLISHED</span>
+        <h1>Hyper City</h1>
+        <p class="lead">
+          거대 기업과 중앙 AI, 외곽 슬럼이 얽힌 네온 메가시티 아카이브.
+          아래에서 핵심 구역 설정과 등장인물 프로필을 확인하고 원하는 시나리오로 대화를 시작하세요.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#characters">캐릭터 탐색하기</a>
+          <a class="btn btn-ghost" href="https://example.com" target="_blank" rel="noopener">챗 플랫폼 바로가기 ↗</a>
+        </div>
+      </div>
+
+      <aside class="status-box mono">
+        <div class="status-row"><span>SECTOR</span><span class="status-val">NEON CORE / OUTER</span></div>
+        <div class="status-row"><span>ACTIVE BOTS</span><span class="status-val">03 UNITS</span></div>
+        <div class="status-row"><span>RECOMMENDED</span><span class="status-val">장문 / 롤플레잉</span></div>
+        <div class="status-row"><span>LAST SYNC</span><span class="status-val">2026.12</span></div>
+      </aside>
+    </section>
+
+    <!-- WORLD LORE -->
+    <section id="world">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker mono">01 // DATABASE</span>
+          <h2>세계관 & 핵심 구역</h2>
+        </div>
+      </div>
+      <div class="lore-grid">
+        <article class="panel">
+          <h3>코어 구역 (Central Zone)</h3>
+          <p>초지능 시스템과 거대 기업 본사가 통제하는 상층 구역. 모든 데이터와 치안이 실시간으로 감시됩니다.</p>
+        </article>
+        <article class="panel">
+          <h3>경계 구역 (Border / Gray Zone)</h3>
+          <p>기업의 공식 법망이 닿지 않는 완충 지대. 정보상, 용병, 무허가 개조 시술소가 공존합니다.</p>
+        </article>
+        <article class="panel">
+          <h3>핵심 키워드 · 용어</h3>
+          <p>이레귤러(시스템 예외 개체), 로스트 테크놀로지, 신경 접속 단말 등 플레이 전 알아두면 좋은 기본 설정.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHARACTERS -->
+    <section id="characters">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker mono">02 // ENTITIES</span>
